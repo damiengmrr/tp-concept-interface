@@ -2,7 +2,7 @@
   --background: #25143d;
   --text-color: white;
   --primary: #7952b3;
-  --gris: #f5f5f5;
+  --gris: #f7e5f6;
   --back-all: white;
   --selected: #e9dff5;
 }
@@ -97,7 +97,9 @@ section p {
   margin-bottom: 10px;
   border-bottom: 1px solid #eee;
   padding-bottom: 6px;
+  font-size: 15px;
   font-weight: bold;
+  color: var(--background);
 }
 
 .contenu {
