@@ -3,8 +3,8 @@
   --text-color: white;
   --primary: #7952b3;
   --gris: #f5f5f5;
-  --back-all: #f4d1ff8e;
-  --selected: #f4d1ff;
+  --back-all: white;
+  --selected: #e9dff5;
 }
 
 * {
@@ -15,13 +15,26 @@ body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: var(--gris);
+  color: var(--background);
 }
 
 header {
-  background: var(--background);
+  background: url("./assets/background.jpeg");
+  background-size: cover;
+  background-position: center;
   color: var(--text-color);
   text-align: center;
   padding: 25px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+header p {
+  font-size: 13px;
+  margin-bottom: 20px;
 }
 
 .btn-header, .jours {
@@ -31,49 +44,60 @@ header {
 }
 
 main {
+  max-width: 650px;
   margin: auto;
-  padding: 20px;
-}
-
-h2 {
-  text-align: center;
+  padding: 15px;
 }
 
 button {
   background: var(--primary);
   color: var(--text-color);
   border: none;
-  padding: 12px 20px;
+  padding: 10px 15px;
   min-height: 44px;
 }
 
-button:hover {
+button:hover, button.actif {
   background: var(--selected);
   color: var(--background);
 }
 
+button.actif {
+  font-weight: bold;
+}
+
+.jours {
+  margin-bottom: 20px;
+}
+
+.jours button {
+  flex: 1;
+}
+
 section {
   background: var(--back-all);
-  border-left: 5px solid var(--primary);
-  border-radius: 6px;
-  padding: 15px;
-  margin-top: 15px;
+  border: 1px solid #ddd;
+  padding: 12px;
+  margin-bottom: 10px;
 }
 
 section h3 {
   margin: 0;
+  font-size: 19px;
 }
 
 section p {
-  margin: 5px 0;
+  margin: 4px 0;
+  font-size: 14px;
 }
 
 .date {
   display: flex;
   justify-content: space-between;
   margin-bottom: 10px;
-  font-size: 14px;
-
+  border-bottom: 1px solid #eee;
+  padding-bottom: 6px;
+  font-weight: bold;
 }
 
 .contenu {
@@ -81,4 +105,12 @@ section p {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+}
+
+.contenu button {
+  min-width: 80px;
+}
+
+.scene {
+  font-weight: bold;
 }

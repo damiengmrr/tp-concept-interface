@@ -33,55 +33,63 @@ function App() {
         <h1>Festival</h1>
 
         <div className="btn-header">
-          <button onClick={() => setPage("Programme")}>
+          <button
+            className={page === "Programme" ? "actif" : ""}
+            onClick={() => setPage("Programme")}>
             Programme
           </button>
 
-          <button onClick={() => setPage("Ma sélection")}>
-            Ma sélection
+          <button
+            className={page === "Ma sélection" ? "actif" : ""}
+            onClick={() => setPage("Ma sélection")}>
+            Ma sélection ({selection.length})
           </button>
         </div>
       </header>
 
       <main>
-
         {page === "Programme" && (
           <div className="jours">
-            <button onClick={() => setJour("Samedi")}>
+            <button
+              className={jour === "Samedi" ? "actif" : ""}
+              onClick={() => setJour("Samedi")}>
               Samedi
             </button>
 
-            <button onClick={() => setJour("Dimanche")}>
+            <button
+              className={jour === "Dimanche" ? "actif" : ""}
+              onClick={() => setJour("Dimanche")}>
               Dimanche
             </button>
           </div>
         )}
 
         {liste.map(concert => (
-          <section key={concert.id} className="select">
-  <div className="date">
-    <p>{concert.jour}</p>
-    <p>{concert.horaire}</p>
-  </div>
+          <section key={concert.id} className={concert.scene}>
+            <div className="date">
+              <p>{concert.jour}</p>
+              <p>{concert.horaire}</p>
+            </div>
 
-  <div className="contenu">
-    <div>
-      <h3>{concert.artiste}</h3>
-      <p>{concert.style}</p>
-      <p>Scène {concert.scene}</p>
-    </div>
+            <div className="contenu">
+              <div>
+                <h3>{concert.artiste}</h3>
+                <p>{concert.style}</p>
+                <p className="scene">Scène {concert.scene}</p>
+              </div>
 
-    {selection.includes(concert) ? (
-      <button onClick={() => retirer(concert)}>
-        Retirer
-      </button>
-    ) : (
-      <button onClick={() => ajouter(concert)}>
-        Ajouter
-      </button>
-    )}
-  </div>
-</section>
+              {selection.includes(concert) ? (
+                <button className="actif"
+                  onClick={() => retirer(concert)}>
+                  Retirer
+                </button>
+              ) : (
+                <button onClick={() => ajouter(concert)}>
+                  Ajouter
+                </button>
+              )}
+            </div>
+          </section>
         ))}
 
         {liste.length === 0 && (
